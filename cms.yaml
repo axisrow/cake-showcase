@@ -1,0 +1,7 @@
+generator: mkdocs-material
+rubrics:
+  berry: Ягодные
+  chocolate: Шоколадные
+  nut: Ореховые
+  mini: Бенто
+required: [summary, image, position]

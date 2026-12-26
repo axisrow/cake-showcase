@@ -1,0 +1,13 @@
+site_name: Торты на заказ
+theme:
+  name: material
+  language: ru
+  custom_dir: overrides
+  font: false
+plugins:
+  - blog:
+      post_excerpt: required
+      archive: false
+      categories: false
+hooks:
+  - catalog.py

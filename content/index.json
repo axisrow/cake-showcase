@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "cherry",
+    "title": "Вишня и ваниль",
+    "date": "2026-01-01",
+    "rubric": "berry",
+    "tags": [],
+    "status": "approved",
+    "path": "docs/blog/posts/2026-01-01-cherry.md"
+  },
+  {
+    "slug": "heart",
+    "title": "Розовое сердце",
+    "date": "2026-01-01",
+    "rubric": "mini",
+    "tags": [],
+    "status": "approved",
+    "path": "docs/blog/posts/2026-01-01-heart.md"
+  },
+  {
+    "slug": "pistachio",
+    "title": "Фисташка",
+    "date": "2026-01-01",
+    "rubric": "nut",
+    "tags": [],
+    "status": "approved",
+    "path": "docs/blog/posts/2026-01-01-pistachio.md"
+  },
+  {
+    "slug": "summer",
+    "title": "Летние ягоды",
+    "date": "2026-01-01",
+    "rubric": "berry",
+    "tags": [],
+    "status": "approved",
+    "path": "docs/blog/posts/2026-01-01-summer.md"
+  },
+  {
+    "slug": "truffle",
+    "title": "Трюфель",
+    "date": "2026-01-01",
+    "rubric": "chocolate",
+    "tags": [],
+    "status": "approved",
+    "path": "docs/blog/posts/2026-01-01-truffle.md"
+  }
+]
