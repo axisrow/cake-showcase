@@ -5,12 +5,12 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
 <title>Сім дизайнів кондитерської</title>
-<link rel="stylesheet" href="designs.css">
+<link rel="stylesheet" href="designs.css?v=2">
 </head><body class="choose">
 <main class="wrap">
-<header><span class="eyebrow">Кондитерська &nbsp; / &nbsp; Демо</span><a href="../">Чинний сайт ↗</a></header>
-<h1>Якою буде <i>вітрина?</i></h1>
-<p>Відкрийте будь-який дизайн, оберіть торт і спробуйте скласти чернетку замовлення. Усі фото й смаки — приклади.</p>
+<header><span class="eyebrow">Кондитерська &nbsp; / &nbsp; Демо</span><a href="../">← На головну</a></header>
+<h1>Оберіть <i>дизайн сайту</i></h1>
+<p>Натисніть на один із {{ themes|length }} варіантів, щоб відкрити сайт.</p>
 <div class="choices">
 {% macro image(key) %}<img src="../{{ by_slug[key].photo }}" alt="" loading="lazy">{% endmacro %}
 {% for t in themes %}
@@ -25,8 +25,9 @@
     {% else %}<strong>Торты<br><i>на заказ</i></strong>{{ image('cherry') }}
     {% endif %}
   </div>
-  <div class="caption"><span>0{{ t.id }}</span><h2>{{ t.title }}</h2><span aria-hidden="true">↗</span></div>
+  <div class="caption"><span>0{{ t.id }}</span><h2>{{ t.title }}</h2></div>
   <p>{{ t.note }}</p>
+  <span class="choose-action">Вибрати цей дизайн <span aria-hidden="true">→</span></span>
 </a>
 {% endfor %}
 </div>
