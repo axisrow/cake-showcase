@@ -1,0 +1,117 @@
+{% set n = theme.id %}
+{% macro photo(key) %}<img src="../../{{ by_slug[key].photo }}" alt="{{ by_slug[key].title }}">{% endmacro %}
+{% macro pick(key) %}<button class="action" data-order="{{ by_slug[key].slug }}">Обрати торт ↗</button>{% endmacro %}
+{% macro catalog() %}<a class="action" href="#catalog">До каталогу ↓</a>{% endmacro %}
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>{{ theme.title }} · Торти на замовлення</title>
+<link rel="stylesheet" href="../designs.css">
+<script defer src="../store.js"></script>
+</head><body class="{{ theme.path }}" id="top">
+<div class="bar"><div class="wrap"><a href="../#{{ n }}">← Усі дизайни</a><span>0{{ n }} / {{ theme.title }} · Демо</span></div></div>
+<header class="wrap mast">
+<a class="brand" href="#top">{% if n==1 %}✺ Какао{% elif n==2 %}❦ Сад{% elif n==3 %}Бажання ♡{% elif n==4 %}Сонце✳{% elif n==5 %}Н І Ч{% else %}◇ Салон ◇{% endif %}</a>
+<nav><a href="#catalog">Каталог</a><a href="#faq">Запитання</a></nav>
+<button class="own" data-order="custom">Свій торт ↗</button>
+</header>
+<main>
+{% if n==1 %}
+<section class="wrap mosaic">
+<div><span class="eyebrow">Кондитерська · Колекція</span><h1>Торти<br><i>на ваш смак</i></h1>{{ catalog() }}</div>
+{% for key in ['truffle','summer','pistachio'] %}
+<button data-order="{{ by_slug[key].slug }}">{{ photo(key) }}<span>{{ by_slug[key].title }} ↗</span></button>
+{% endfor %}
+</section>
+{% elif n==2 %}
+<section class="wrap harvest">
+<div><span class="eyebrow">Ягідна добірка</span><h1>Смак літа</h1>
+<p>Полуниця з малиною чи вишня з ваніллю?</p>
+<a href="#catalog" data-category="Ягідні" class="action">Ягідні торти ↓</a></div>
+{{ photo('summer') }}{{ photo('cherry') }}
+</section>
+{% elif n==3 %}
+<section class="party">
+<div class="wrap">
+<div class="arch">{{ photo('heart') }}<span aria-hidden="true">♡</span></div>
+<div><span class="eyebrow">Майстерня святкових тортів</span><h1>Загадайте<br><i>бажання!</i></h1>
+<p>Для якої події вам потрібен торт?</p>
+<div class="events">{% for event in ['День народження','Річниця','Просто так'] %}<button data-event="{{ event }}">{{ event }}</button>{% endfor %}</div>
+{{ catalog() }}</div></div>
+</section>
+{% elif n==4 %}
+<section class="sunny"><div class="wrap">
+<div><h1>Сьогодні<br>є привід<span>!</span></h1><p>Торт для великої вечірки або маленької перемоги.</p>{{ catalog() }}</div>
+<div class="prints"><button data-order="{{ by_slug['pistachio'].slug }}">{{ photo('pistachio') }}</button><button data-order="{{ by_slug['heart'].slug }}">{{ photo('heart') }}</button><b aria-hidden="true">✳</b></div>
+</div></section>
+<div class="ribbon" aria-hidden="true">{% for i in range(4) %}Фісташка ✳ Малина ✳ Шоколад ✳ Вишня ✳ {% endfor %}</div>
+{% elif n==5 %}
+<section class="dusk"><img src="../cover1.webp" alt="Приклад декору з темного шоколаду">
+<div class="wrap"><span class="eyebrow">Колекція № 01</span><h1>Темний<br><i>шоколад</i></h1>
+<button data-order="{{ by_slug['truffle'].slug }}" class="action">Обрати «{{ by_slug['truffle'].title }}» ↗</button>
+<a href="#catalog">Уся колекція ↓</a></div></section>
+{% elif n==6 %}
+<section class="wrap salonHero">
+<h1>Класика <i>смаку</i></h1>
+<div class="carousel" aria-label="Добірка смаків">
+<button aria-label="Попередній торт" data-step="-1">←</button>
+<div aria-live="polite">
+{% for key in ['cherry','summer','truffle','heart','pistachio'] %}
+<div class="slide" {% if not loop.first %}hidden{% endif %}>{{ photo(key) }}
+<div><span class="eyebrow">Вибір кондитерської · 0{{ loop.index }}</span>
+<h2>{{ by_slug[key].title }}</h2><p>{{ by_slug[key].description }}</p>{{ pick(key) }}</div></div>
+{% endfor %}
+</div>
+<button aria-label="Наступний торт" data-step="1">→</button>
+</div>
+</section>
+{% endif %}
+<section id="catalog" class="wrap">
+<div class="heading"><h2>{% if n==5 %}Колекція{% elif n==4 %}Усі смаки{% else %}Каталог тортів{% endif %}</h2>
+<p>Фото, смаки й декор — приклади. Замовлення не приймаються.</p></div>
+<div class="browse">
+<div class="controls">
+{% if n in [1,2] %}<input id="search" type="search" placeholder="Пошук за смаком" aria-label="Пошук за смаком">{% endif %}
+<div class="filters" aria-label="Фільтр за смаком">
+{% for category in ['Усі'] + categories %}<button aria-pressed="{{ 'true' if loop.first else 'false' }}" data-filter="{{ category }}">{{ category }}</button>{% endfor %}
+</div></div>
+<div><p id="empty" hidden>Нічого не знайдено. <button id="reset">Скинути фільтри</button></p>
+<div class="products">
+{% for product in products %}
+<article data-key="{{ product.slug }}" data-type="{{ product.category }}">
+<button class="picture" aria-label="Розглянути торт {{ product.title }}" data-order="{{ product.slug }}"><img loading="lazy" src="../../{{ product.photo }}" alt="{{ product.title }}"></button>
+<div class="description"><span class="eyebrow">0{{ loop.index }} &nbsp; / &nbsp; {{ product.category }}</span>
+<h3>{{ product.title }}</h3><p>{{ product.description }}</p>
+<button class="select" data-order="{{ product.slug }}" aria-label="Обрати {{ product.title }}">Обрати ↗</button></div>
+</article>
+{% endfor %}
+</div></div></div></section>
+<section class="wrap tailor"><h2>Маєте свою ідею?</h2><button data-order="custom" class="action">Описати торт ↗</button></section>
+<section class="wrap faq" id="faq">
+<h2>Запитання</h2>
+<div>
+<details><summary>Як скласти замовлення?</summary>Оберіть торт чи опишіть свій задум, зазначте дату й кількість гостей. Чернетку можна переглянути та змінити на цій сторінці.</details>
+<details><summary>Скільки коштує торт?</summary>Ціни ще не вказано. Для розрахунку знадобляться кількість порцій, начинка та декор.</details>
+<details><summary>Чи можна забронювати дату й доставку?</summary>У демоверсії немає бронювання. Умови отримання та строки ще не підтверджено.</details>
+<details><summary>Як дізнатися склад?</summary>Описи наведено для прикладу. Перед замовленням уточніть у кондитера склад і можливий контакт з алергенами.</details>
+</div></section>
+</main>
+<footer class="wrap"><a href="../#{{ n }}">← Усі дизайни</a><a href="#top">Нагору ↑</a></footer>
+<dialog aria-labelledby="title">
+<button id="close" aria-label="Закрити">×</button>
+<span class="eyebrow">Демо · Без надсилання</span>
+<h2 id="title"></h2>
+<div id="edit">
+<div id="detail"><img alt=""><p></p></div>
+<label>Дата свята<input type="date" id="day" required></label>
+<label>Кількість гостей<input type="number" id="guests" inputmode="numeric" min="1" step="1" required placeholder="Наприклад, 8"></label>
+<label>Смак, декор і напис<textarea id="notes" rows="2" maxlength="500" placeholder="Наприклад, ваніль і ягоди"></textarea></label>
+<p>Не вказуйте особистих даних. Чернетка залишиться на цій сторінці.</p>
+<button id="review" class="action">Перевірити чернетку →</button></div>
+<div id="final" hidden><p id="summary"></p><p>Замовлення не надіслано. Бронювання й оплату вимкнено.</p>
+<button class="select" id="change">Змінити</button> <button class="action" id="done">Готово</button></div>
+</dialog>
+</body></html>

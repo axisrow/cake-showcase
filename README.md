@@ -30,3 +30,13 @@ c40f2293766a503bc70cce9e512ef844a4ccb7cbcde792fe2ea31d191917d8d6  docs/PlayfairD
 58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b  docs/manrope-license.txt
 566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e  docs/playfair-display-license.txt
 ```
+
+## Варіанти дизайну
+Після збірки відкрийте `/designs/` відносно кореня сайту. Шість нових вітрин використовують ті самі записи Actions CMS, порядок та фото. Сьомий варіант веде на початкову головну. Переклади прив’язані до slug у `overrides/designs/uk.yml`. Додаючи новий смак, додайте його переклад. Перед вилученням смаку перевірте добірки в `store.jinja`. Фото на обкладинці «Ночі» — окрема згенерована ілюстрація.
+
+Локальна перевірка з активним середовищем проєкту
+
+    cms validate --build
+    cms build
+    sh export.sh
+    python -m http.server 8000 -d public
