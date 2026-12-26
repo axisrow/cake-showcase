@@ -70,19 +70,24 @@ label :is(input,textarea){display:block;font-weight:500;margin-top:5px}
 #summary{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:1.9}
 #change{margin-right:10px}
 /* Selector: lightweight thumbnail compositions. */
-.choose header{border-bottom:1px solid var(--line);padding:28px 0;font-size:14px}
-.choose h1{margin:56px 0 22px}
-.choose h1 i{color:#8d4137}
-.choose main>p{max-width:630px;font-size:18px}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 3vw;margin:52px 0 100px}
-.choice{display:block;scroll-margin-top:24px}
+.choose{--accent:#941d37}
+.choose header{border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}
+.choose header a{display:flex;align-items:center;min-height:44px}
+.choose h1{margin:36px 0 14px;text-wrap:balance}
+.choose h1 i{color:var(--accent)}
+.choose main>p{font-size:18px;text-wrap:pretty}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 3vw;margin:32px 0 72px}
+.choice{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;column-gap:16px;scroll-margin-top:24px;border-radius:13px}
+.choice .window{grid-column:1/-1}
+.choose-action{grid-column:2;grid-row:2/4;align-self:start;display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:10px 20px;margin-top:18px;border-radius:50px;background:var(--accent);color:white;font-size:15px;font-weight:750}
+.choose-action span{font:22px/1 Arial}
+.choice:hover .choose-action,.choice:focus-visible .choose-action{background:#561826}
 .window{width:100%;aspect-ratio:1.55;container-type:inline-size;overflow:hidden;background:#eee9de;border:1px solid #0002;border-radius:13px;pointer-events:none}
 .caption{display:flex;align-items:center;gap:14px;margin:18px 0 8px}
 .caption span:first-child{font-size:13px;font-weight:800;border:1px solid var(--line);border-radius:50%;padding:8px}
-.caption span:last-child{margin-left:auto;font-size:24px}
 .caption h2{font-size:34px}
 .choice:hover{text-decoration:none}
-.choice:hover .window{border-color:var(--ink)}
+.choice:hover .window,.choice:focus-visible .window{border-color:var(--accent)}
 .choice p{font-size:15px}
 /* Cocoa: editorial mosaic and a searchable counter */
 .cacao{--paper:#fff8eb;--ink:#43241a;--accent:#874522;--wash:#f0dcc0;--pill:5px;--radius:8px}
@@ -194,6 +199,9 @@ label :is(input,textarea){display:block;font-weight:500;margin-top:5px}
 .salon .picture{aspect-ratio:1.4}
 .salon .description p{max-width:46ch}
 @media(max-width:1060px){
+.choice{display:flex;flex-direction:column}
+.choice p{margin-bottom:16px}
+.choose-action{align-self:stretch;margin-top:auto}
 .garden .products{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cacao .products{grid-template-columns:1fr}
 .cacao .picture{width:32%;height:250px}
@@ -221,7 +229,7 @@ h2{font-size:clamp(32px,8.4vw,42px)}
 .choices{grid-template-columns:1fr;margin-top:28px;gap:34px}
 .caption{margin:12px 0 4px}
 .caption h2{font-size:28px}
-.choose header{padding:18px 0;gap:6px;font-size:13px}
+.choose header{padding:6px 0;gap:6px;font-size:13px}
 .choose header .eyebrow{font-size:10px;letter-spacing:.07em}
 .heading{align-items:start;flex-direction:column;gap:14px;margin-bottom:20px}
 .controls,.filters{gap:7px}
