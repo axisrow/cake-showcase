@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Сім дизайнів кондитерської</title>
+<link rel="stylesheet" href="designs.css">
+</head><body class="choose">
+<main class="wrap">
+<header><span class="eyebrow">Кондитерська &nbsp; / &nbsp; Демо</span><a href="../">Чинний сайт ↗</a></header>
+<h1>Якою буде <i>вітрина?</i></h1>
+<p>Відкрийте будь-який дизайн, оберіть торт і спробуйте скласти чернетку замовлення. Усі фото й смаки — приклади.</p>
+<div class="choices">
+{% macro image(key) %}<img src="../{{ by_slug[key].photo }}" alt="" loading="lazy">{% endmacro %}
+{% for t in themes %}
+<a class="choice" href="{{ t.path }}/" id="{{ t.id }}">
+  <div class="window v{{ t.id }}" aria-hidden="true">
+    {% if t.id == 1 %}<strong>Торти<br><i>на ваш смак</i></strong>{{ image('truffle') }}{{ image('summer') }}{{ image('pistachio') }}
+    {% elif t.id == 2 %}<strong>Смак літа</strong>{{ image('summer') }}{{ image('cherry') }}
+    {% elif t.id == 3 %}{{ image('heart') }}<strong>Загадайте<br><i>бажання!</i></strong>
+    {% elif t.id == 4 %}<strong>Сьогодні<br>є привід!</strong>{{ image('pistachio') }}{{ image('heart') }}<b>✳</b>
+    {% elif t.id == 5 %}<img src="cover1.webp" alt="" loading="lazy"><strong>Темний<br><i>шоколад</i></strong>
+    {% elif t.id == 6 %}<strong>◇ &nbsp; Класика смаку &nbsp; ◇</strong>{{ image('cherry') }}<i>Вишня<br>та ваніль</i>
+    {% else %}<strong>Торты<br><i>на заказ</i></strong>{{ image('cherry') }}
+    {% endif %}
+  </div>
+  <div class="caption"><span>0{{ t.id }}</span><h2>{{ t.title }}</h2><span aria-hidden="true">↗</span></div>
+  <p>{{ t.note }}</p>
+</a>
+{% endfor %}
+</div>
+</main></body></html>
